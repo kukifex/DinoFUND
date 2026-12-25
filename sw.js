@@ -1,7 +1,7 @@
 /* DinoFUND - sw.js: offline. The app files are stored at installation; a new version replaces them.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.1';
-var STAND = 'e0df46690d';
+var VERSION = '1.0.2';
+var STAND = 'ce66666b76';
 var KERN = 'dinofund-' + VERSION + '-' + STAND;
 var STIMME = 'dinofund-stimme';      // the voice files survive app updates: their names carry a checksum
 var STIMMEN = ['stimme/s0-99f9f507.bin'];
