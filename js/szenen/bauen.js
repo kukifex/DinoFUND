@@ -21,14 +21,14 @@ export default S = {
     },
     stueck(namen, seite) {
         const st = knochenStoff({ alter: .4 }), g = teilNetz(S.d, namen, st), { mitte, halb } = g.userData, a = new THREE.Group(), ge = geist(), gn = teilNetz(S.d, namen, ge); st.userData.u.uGross.value = 9 / Math.max(6, Math.min(16, S.d.laenge)); gn.position.copy(mitte); gn.traverse(o => { o.castShadow = o.receiveShadow = false; o.renderOrder = 3; }); S.platz.add(gn); a.add(g); S.h.gr.add(a);
-        const cd = Math.abs(Math.cos(S.m.dreh)), sd = Math.abs(Math.sin(S.m.dreh)), gr = Math.max(halb.x * cd + halb.z * sd, halb.y, halb.z * .7 * cd) * S.m.s, o = { namen, seite, st, g: a, ge, gn, ziel: mitte.clone().multiplyScalar(S.m.s).applyAxisAngle(_y, S.m.dreh).add(S.platz.position), gross: gr, klein: Math.min(1, .88 / gr), da: false, t: R() * 9, flug: 0, gl: 0, falsch: 0, warte: true, r: Math.hypot(halb.x, halb.y) * S.m.s }; if (seite < 0) { S.schwer = o; o.klein = Math.min(1, 1.55 / gr); o.g.position.set(0, 1.4, 6.2); } S.teile.push(o); return o;
+        const cd = Math.abs(Math.cos(S.m.dreh)), sd = Math.abs(Math.sin(S.m.dreh)), gr = Math.max(halb.x * cd + halb.z * sd, halb.y, halb.z * .7 * cd) * S.m.s, o = { namen, seite, st, g: a, ge, gn, ziel: mitte.clone().multiplyScalar(S.m.s).applyAxisAngle(_y, S.m.dreh).add(S.platz.position), gross: gr, klein: Math.min(1, (S.m.dreh ? .74 : .88) / gr), da: false, t: R() * 9, flug: 0, gl: 0, falsch: 0, warte: true, r: Math.hypot(halb.x, halb.y) * S.m.s }; if (seite < 0) { S.schwer = o; o.klein = Math.min(1, 1.55 / gr); o.g.position.set(0, 1.4, 6.2); } S.teile.push(o); return o;
     },
     verteile(s) {      // (re)builds the bones of one child for its step size; what is placed stays
         for (const o of S.teile.filter(x => x.seite === s && !x.da && !x.flug)) { S.h.gr.remove(o.g); S.platz.remove(o.gn); o.ge.dispose(); o.st.dispose(); S.teile.splice(S.teile.indexOf(o), 1); } S.wahl[s] = null;
         const schon = new Set(S.teile.flatMap(o => o.namen)), l = []; for (const g in S.gruppen) { if (S.kind[g] !== s) { continue; } const n = S.gruppen[g].filter(x => !schon.has(x)); if (!n.length) { continue; } if (DF.stand.stufe[s]) { n.forEach(x => l.push([x])); } else { l.push(n); } } l.sort((a, b) => rang(a[0]) - rang(b[0])).forEach(n => { const o = S.stueck(n, s); o.g.scale.setScalar(.001); });
     },
     reihe(s) { return S.teile.filter(o => o.seite === s && !o.da && !o.flug); },
-    ort(o, i) { const s = o.seite, w = 5.05 * S.kam.aspect * .5; return _v.set((s ? 1 : -1) * (w - .02), 5.0 - i * 1.78, 5.9); },
+    ort(o, i) { const s = o.seite, w = (S.kam.position.z - 5.9) * Math.tan(S.kam.fov * Math.PI / 360) * S.kam.aspect - (S.m.dreh ? 1.12 : 1.0); return _v.set((s ? 1 : -1) * (w - .02), 5.0 - i * 1.78, 5.9); },
     nah(f) {      // the bone under the finger: distance on the screen
         let b = null, bd = 135; for (const o of S.teile) { if (o.da || o.flug || !o.g.visible) { continue; } const p = k.punkt(o.g.position), q = o === S.schwer ? 230 : 135, d = Math.hypot(p.x - f.x, p.y - f.y) * 135 / q; if (d < bd) { bd = d; b = o; } } return b;
     },

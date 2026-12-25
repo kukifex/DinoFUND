@@ -3,7 +3,7 @@
 (function () {
     'use strict';
     var DF = window.DF = {
-        VERSION: '1.0.0',
+        VERSION: '1.0.1',
         q: new URLSearchParams(location.search), hoerer: {}, fehler: [],
         einst: { ton: true, musik: true, stimme: true, qualitaet: 'auto' },
         stand: { v: 1, wach: {}, funde: {}, stufe: [0, 0], land: {}, geritten: {}, zuletzt: null }
