@@ -1,0 +1,20 @@
+/* funken.js - particles in one draw call: dust (soft, lit) and sparks (additive). f = new Funken(400, 'staub' | 'glut'); szene.add(f.netz)
+     f.neu({ x, y, z, vx, vy, vz, g gravity, br brake, leb seconds, r size, r2 size at the end, f colour, a strength })      f.schritt(dt) */
+import * as THREE from '../lib/three.module.js';
+import { LICHT } from './stoff.js';
+const _f = new THREE.Color();
+export class Funken {
+    constructor(max, art = 'staub', opt = {}) {
+        this.max = max; this.l = []; const g = new THREE.BufferGeometry(); this.p = new Float32Array(max * 3); this.c = new Float32Array(max * 4); this.s = new Float32Array(max * 2); g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('far', new THREE.BufferAttribute(this.c, 4)); g.setAttribute('gr', new THREE.BufferAttribute(this.s, 2)); g.setDrawRange(0, 0); const glut = art !== 'staub';
+        const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: glut ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { h: { value: 834 } }, vertexShader: 'attribute vec4 far; attribute vec2 gr; varying vec4 vF; varying float vD; uniform float h; void main() { vF = far; vD = gr.y; vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_PointSize = min(260., gr.x * h * projectionMatrix[1][1] / max(.2, -p.z)); }', fragmentShader: glut ? 'varying vec4 vF; varying float vD; void main() { vec2 q = gl_PointCoord * 2. - 1.; float d = length(q); float k = exp(-d * d * 5.) + .5 * exp(-abs(q.x) * 14.) * exp(-abs(q.y) * 3.) + .5 * exp(-abs(q.y) * 14.) * exp(-abs(q.x) * 3.); k *= smoothstep(1., .6, d); gl_FragColor = vec4(vF.rgb * k * vF.a, 1.); }' : 'varying vec4 vF; varying float vD; void main() { vec2 q = gl_PointCoord * 2. - 1.; float a = vD; q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; float d = length(q) + .16 * sin(q.x * 5. + a * 3.) * sin(q.y * 4. + a); float k = smoothstep(1., .15, d); vec3 c = vF.rgb * (1.08 - q.y * .18); gl_FragColor = vec4(c, k * vF.a); }' });
+        this.netz = new THREE.Points(g, m); this.netz.frustumCulled = false; this.netz.renderOrder = opt.ordnung || 5; this.netz.onBeforeRender = r => { m.uniforms.h.value = r.getRenderTarget() ? r.getRenderTarget().height / 2 : 417; };
+    }
+    neu(o) { if (this.l.length >= this.max) { this.l.shift(); } _f.set(o.f || '#ffffff'); this.l.push({ x: o.x, y: o.y, z: o.z, vx: o.vx || 0, vy: o.vy || 0, vz: o.vz || 0, g: o.g || 0, br: o.br || 0, leb: o.leb || 1, t: 0, r: o.r || .2, r2: o.r2 == null ? (o.r || .2) : o.r2, cr: _f.r, cg: _f.g, cb: _f.b, a: o.a == null ? 1 : o.a, d: Math.random() * 6.28, dv: (Math.random() - .5) * 2, boden: o.boden, wirbel: o.wirbel || 0 }); }
+    wolke(n, o, streu = {}) { for (let i = 0; i < n; i++) { const q = Object.assign({}, o), z = Math.random; for (const k in streu) { q[k] = (q[k] || 0) + (z() - .5) * 2 * streu[k]; } this.neu(q); } }
+    schritt(dt) {
+        let n = 0; const l = this.l, br = Math.exp; for (let i = 0; i < l.length; i++) { const o = l[i]; o.t += dt; if (o.t >= o.leb) { continue; } const b = o.br ? br(-o.br * dt) : 1; o.vx *= b; o.vy = o.vy * b - o.g * dt; o.vz *= b; if (o.wirbel) { o.vx += Math.sin(o.t * 3 + o.d) * o.wirbel * dt; o.vz += Math.cos(o.t * 2.6 + o.d) * o.wirbel * dt; } o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * dt; if (o.boden != null && o.y < o.boden) { o.y = o.boden; o.vy *= -.3; o.vx *= .6; o.vz *= .6; } o.d += o.dv * dt; const t = o.t / o.leb, a = Math.min(1, t * 8) * (1 - t) * o.a; this.p[n * 3] = o.x; this.p[n * 3 + 1] = o.y; this.p[n * 3 + 2] = o.z; this.c[n * 4] = o.cr; this.c[n * 4 + 1] = o.cg; this.c[n * 4 + 2] = o.cb; this.c[n * 4 + 3] = a; this.s[n * 2] = o.r + (o.r2 - o.r) * t; this.s[n * 2 + 1] = o.d; l[n++] = o; }
+        l.length = n; const g = this.netz.geometry; g.setDrawRange(0, n); for (const a of ['position', 'far', 'gr']) { g.attributes[a].needsUpdate = true; } this.netz.visible = n > 0;
+    }
+    weg() { this.netz.geometry.dispose(); this.netz.material.dispose(); }
+}
+void LICHT;

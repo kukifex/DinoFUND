@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><base href="../"><title>Klangprüfung</title><style>body{margin:0;background:#111;color:#eee;font:13px monospace;white-space:pre-wrap}</style></head>
+<body><script>window.DF = { einst: { ton: true, musik: true, stimme: true }, stand: { wach: {} }, q: new URLSearchParams(location.search), fehler: [], hoerer: {}, an(w, f) { (this.hoerer[w] = this.hoerer[w] || []).push(f); }, sende(w) { (this.hoerer[w] || []).forEach(f => f()); } };
+window.onerror = (m, d, z) => { DF.fehler.push(m + ' ' + d + ':' + z); }; window.onunhandledrejection = e => { DF.fehler.push('Promise ' + (e.reason && e.reason.stack || e.reason)); };</script>
+<script>window.addEventListener('error', e => { DF.fehler.push(e.message || 'Datei lädt nicht: ' + (e.target && e.target.src)); setTimeout(() => { if (!DF.laeuft) { fetch('/_bericht', { method: 'POST', body: JSON.stringify({ fertig: true, ok: false, fehler: DF.fehler }) }); } }, 500); }, true);</script>
+<script type="module" src="tests/ton-pruefung.js"></script></body></html>

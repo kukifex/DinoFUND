@@ -1,0 +1,70 @@
+/* DinoFUND - app.css: museum look of everything flat: brass rings, enamel, dark wood, paper. Units: --s = pixels per unit (screen height 1000). */
+:root { --s: .8; --tinte: #2a170b; --papier: #f3e4c2; --messing: linear-gradient(145deg, #fff3b8 0%, #e2b451 26%, #9a6420 54%, #f0cf78 76%, #7b4a16 100%); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #120a05; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; font-family: "Hoefler Text", "Palatino Linotype", Palatino, Georgia, serif; color: var(--papier); }
+#feld { position: fixed; inset: 0; display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#hud svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- medallion buttons ---------- */
+.knopf { position: absolute; border-radius: 50%; padding: .62em; background: var(--messing); box-shadow: 0 .5em 1.3em rgba(10, 4, 0, .55), 0 .12em .2em rgba(0, 0, 0, .6), inset 0 .1em .15em rgba(255, 255, 255, .75), inset 0 -.15em .3em rgba(60, 25, 0, .6); opacity: 0; transform: scale(.5); transition: opacity .22s, transform .35s cubic-bezier(.3, 1.5, .5, 1), filter .25s; }
+.knopf.da { opacity: 1; transform: scale(1); }
+.knopf .inn { width: 100%; height: 100%; border-radius: 50%; padding: 15%; background: radial-gradient(circle at 34% 26%, #8d5a34 0%, #5d3519 46%, #2f180a 100%); box-shadow: inset 0 .3em .8em rgba(0, 0, 0, .75), inset 0 -.1em .25em rgba(255, 210, 140, .25); display: flex; align-items: center; justify-content: center; }
+.knopf .inn svg { filter: drop-shadow(0 .18em .18em rgba(0, 0, 0, .55)); }
+.knopf.aus { opacity: 0; transform: scale(.4); }
+.knopf.gruen .inn { background: radial-gradient(circle at 34% 26%, #7fc26a 0%, #37803f 50%, #123f24 100%); }
+.knopf.kind0 .inn { background: radial-gradient(circle at 34% 26%, #54d3c5 0%, #1c8178 52%, #0a3f40 100%); }
+.knopf.kind1 .inn { background: radial-gradient(circle at 34% 26%, #ffbb6b 0%, #d06a1a 52%, #6e2f0a 100%); }
+.knopf.ein { filter: brightness(1.12); }
+.knopf.ein::after { content: ""; position: absolute; inset: -.75em; border-radius: 50%; border: .42em solid var(--f, #ffe58f); box-shadow: 0 0 1.8em var(--f, #ffdc70), inset 0 0 .8em var(--f, #ffdc70); }
+.knopf.puls { animation: puls 1.5s ease-in-out infinite; }
+.knopf.druck .inn { animation: druck .32s ease-out; }
+.knopf .ring { position: absolute; inset: -.6em; width: calc(100% + 1.2em) !important; height: calc(100% + 1.2em) !important; }
+.knopf.bildrahmen { border-radius: 1.6em; padding: .75em; }
+.knopf.bildrahmen .inn { border-radius: 1em; padding: 0; overflow: hidden; background: #d9c39a; }
+.knopf.bildrahmen .inn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.knopf.bildrahmen.ein::after { border-radius: 2.2em; }
+.knopf.klein .inn { padding: 17%; }
+@keyframes puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+@keyframes druck { 0% { transform: scale(1); } 35% { transform: scale(.86); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+/* ---------- pointing hand ---------- */
+.hand { position: absolute; margin-left: calc(-52 * var(--s) * 1px); margin-top: calc(-8 * var(--s) * 1px); filter: drop-shadow(0 .3em .35em rgba(0, 0, 0, .6)); font-size: calc(10 * var(--s) * 1px); z-index: 4; }
+.hand::before { content: ""; position: absolute; left: 50%; top: 12%; width: 5em; height: 5em; margin: -2.5em 0 0 -4em; border-radius: 50%; border: .5em solid var(--f); opacity: 0; }
+.hand.tipp { animation: handtipp 1.3s ease-in-out infinite; }
+.hand.tipp::before { animation: handring 1.3s ease-out infinite; }
+.hand.zieh { animation: handzieh 2s ease-in-out infinite; }
+.hand.wisch { animation: handwisch 1.3s ease-in-out infinite alternate; }
+@keyframes handtipp { 0%, 100% { transform: translate(8%, 14%) rotate(6deg); } 45%, 60% { transform: none; } }
+@keyframes handring { 0%, 45% { opacity: 0; transform: scale(.3); } 55% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes handzieh { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 75% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes handwisch { from { transform: translate(calc(var(--dx) * -.5), 0) rotate(-8deg); } to { transform: translate(calc(var(--dx) * .5), 0) rotate(8deg); } }
+
+/* ---------- title ---------- */
+.titel { transition: opacity 1.2s; position: absolute; left: 50%; top: calc(60px * var(--s)); width: calc(820px * var(--s)); height: calc(210px * var(--s)); margin-left: calc(-410px * var(--s)); filter: drop-shadow(0 calc(9px * var(--s)) calc(12px * var(--s)) rgba(20, 8, 0, .7)); }
+
+/* ---------- loading, turning ---------- */
+#lade { position: fixed; inset: 0; background: #1c110a; display: flex; align-items: center; justify-content: center; transition: opacity .6s; z-index: 6; }
+#lade .ei { width: 92px; height: 120px; border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%; background: radial-gradient(circle at 36% 28%, #fff6dc, #d8b987 55%, #7a5730); animation: wackel 1.1s ease-in-out infinite; box-shadow: 0 26px 30px -12px #000; }
+.fertig #lade { opacity: 0; pointer-events: none; }
+@keyframes wackel { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+#drehen { position: fixed; inset: 0; background: #1c110a; display: none; align-items: center; justify-content: center; z-index: 7; }
+.hoch #drehen { display: flex; }
+#drehen .tablet { width: 120px; height: 180px; border: 12px solid #e2b451; border-radius: 20px; animation: drehung 2.4s ease-in-out infinite; }
+@keyframes drehung { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+
+/* ---------- parents ---------- */
+.eltern { position: fixed; inset: 0; z-index: 20; background: rgba(16, 8, 3, .72); display: flex; align-items: center; justify-content: center; font: 17px/1.45 system-ui, sans-serif; touch-action: auto; }
+.eltern .blatt { width: min(660px, 94vw); max-height: 94vh; overflow: auto; background: linear-gradient(#fbf1da, #eedcb4); color: #33200f; border-radius: 18px; padding: 22px 28px; box-shadow: 0 20px 60px #000, inset 0 0 0 3px #b98a3c; }
+.eltern h2 { font: 700 28px "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 12px; }
+.eltern .zeile { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(90, 50, 10, .18); }
+.eltern .wahl { display: flex; gap: 6px; }
+.eltern .taste { font: 600 16px system-ui, sans-serif; color: #33200f; border: 2px solid #a9782f; background: #fff6df; border-radius: 12px; padding: 9px 16px; min-height: 44px; }
+.eltern .taste.an { background: linear-gradient(#ffd978, #e0a63c); box-shadow: inset 0 1px 0 #fff3c4; }
+.eltern p { margin: 12px 0 0; font-size: 15px; } .eltern .unten { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.eltern .schluss { background: linear-gradient(#5da35a, #2f7038); color: #fff; border-color: #1f4f28; margin-left: auto; }
+
+/* ---------- dig: how many bones are found ---------- */
+.leiste { position: absolute; left: 50%; top: calc(26px * var(--s)); transform: translateX(-50%); display: flex; gap: calc(9px * var(--s)); padding: calc(9px * var(--s)) calc(18px * var(--s)); border-radius: 999px; background: linear-gradient(#6b3d1c, #371b0a); box-shadow: 0 0 0 calc(4px * var(--s)) #d6a547, 0 calc(8px * var(--s)) calc(16px * var(--s)) rgba(0, 0, 0, .5), inset 0 calc(3px * var(--s)) calc(8px * var(--s)) #000; }
+.leiste i { width: calc(30px * var(--s)); height: calc(30px * var(--s)); border-radius: 50%; background: #1d0d05; box-shadow: inset 0 2px 4px #000; transition: all .4s cubic-bezier(.3, 1.8, .5, 1); }
+.leiste i.da { background: radial-gradient(circle at 35% 30%, #fffaf0, #e6cd9a 60%, #a37a42); transform: scale(1.16); box-shadow: 0 0 calc(12px * var(--s)) #ffd98a; }

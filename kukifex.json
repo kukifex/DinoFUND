@@ -1,0 +1,10 @@
+{
+    "titel": "DinoFUND",
+    "text": "Dinos ausgraben und reiten",
+    "bild": "img/app-512.png",
+    "farbe": "#4c8f3c",
+    "status": "preview",
+    "ab": 4,
+    "reihenfolge": 16,
+    "version": "js/kern.js"
+}
